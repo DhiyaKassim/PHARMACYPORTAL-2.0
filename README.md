@@ -9,6 +9,14 @@ I built this project for CIS 344 at Lehman College. It uses PHP and MariaDB to m
 - View inventory and filter medications by stock level.
 - Process a sale and update the stock.
 
+## Environment
+
+- Windows with XAMPP and Apache.
+- PHP 8.3.37.
+- MariaDB 10.11.19.
+- phpMyAdmin 5.2.3.
+- Database port: `3307`.
+
 ## How to run it
 
 1. Put the project folder in XAMPP’s `htdocs` folder. Keep `index.php`, `portal.css`, and the `templates` folder in the project folder.
