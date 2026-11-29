@@ -1,0 +1,30 @@
+* { box-sizing: border-box; }
+:root { background:#edf5f3; color:#163338; font:16px/1.55 "Segoe UI",system-ui,sans-serif; }
+body { width:min(1120px,calc(100% - 2rem)); margin:2.5rem auto; }
+header { background:#12474b; color:white; padding:clamp(1.25rem,4vw,2.5rem); border-radius:16px; margin-bottom:1.4rem; }
+h1 { margin:0 0 .5rem; font-size:clamp(1.8rem,5vw,2.7rem); letter-spacing:-.035em; }
+header a { color:#d7fff3; }
+a { color:#08685e; text-underline-offset:.2em; }
+main, body > table { background:white; border:1px solid #cbded8; border-radius:14px; box-shadow:0 10px 30px #103c3210; }
+main { padding:clamp(1rem,3vw,1.75rem); overflow-x:auto; }
+body > table { display:block; overflow-x:auto; }
+table { border:0; border-spacing:0; text-align:left; }
+th,td { border:0; border-bottom:1px solid #dde9e5; padding:.75rem .9rem; }
+th { background:#dceee8; }
+tr:nth-child(even) td { background:#f4faf8; }
+form { display:grid; gap:.8rem; max-width:36rem; }
+form p { margin:0; }
+form p:empty { display:none; }
+label { display:block; font-weight:600; }
+input,select,textarea,button { font:inherit; border-radius:7px; padding:.55rem .75rem; }
+input,select,textarea { display:block; width:100%; border:1px solid #9fbab1; background:white; color:inherit; }
+textarea { min-height:5rem; }
+button { justify-self:start; border:0; background:#08685e; color:white; font-weight:600; cursor:pointer; }
+button:hover { background:#07554d; }
+:focus-visible { outline:3px solid #138574; outline-offset:3px; }
+[role="alert"],[role="status"] { padding:.75rem; border-radius:8px; }
+[role="alert"] { background:#ffebe7; color:#852e28; }
+[role="status"] { background:#dff5e9; color:#14543e; }
+nav[aria-label="Portal features"] ul, main > ul { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:.8rem; padding:0; margin:0; list-style:none; }
+nav[aria-label="Portal features"] li a, main > ul li a { display:block; padding:1rem; border:1px solid #c6ded6; border-radius:9px; background:#f0f9f5; text-decoration:none; font-weight:650; }
+nav[aria-label="Portal features"] li a:hover, main > ul li a:hover { background:#dff0e9; }
