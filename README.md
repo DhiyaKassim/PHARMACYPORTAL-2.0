@@ -1,93 +1,48 @@
-# CIS 344 — Pharmacy Portal 2.0 (Fall 2026)
+# Pharmacy Portal 2.0
 
-**Student starter package — PHP, XAMPP, and MySQL/MariaDB**
+I built this project for CIS 344 at Lehman College. It uses PHP and MariaDB to manage users, prescriptions, inventory, and sales. All the sample data is fictional.
 
-This project is intentionally incomplete. Complete the required PHP methods, controller actions, SQL objects, and testing described in the instructor's **Final Project Requirements**. Use **fictional** patient and prescription data only.
+## What the portal does
 
-## 1. Requirements
+- Add patients and pharmacists.
+- Add prescriptions and view a patient’s history.
+- View inventory and filter medications by stock level.
+- Process a sale and update the stock.
 
-- XAMPP with **Apache**, **PHP 8+**, and **MySQL/MariaDB** (the XAMPP Control Panel usually labels the database service **MySQL**).
-- A browser and a code editor.
-- Git and a GitHub account for submission.
+## How to run it
 
-## 2. Install and start in XAMPP (Windows)
+1. Put the project folder in XAMPP’s `htdocs` folder. Keep `index.php`, `portal.css`, and the `templates` folder in the project folder.
+2. Open the XAMPP Control Panel. Start **Apache** and **MySQL**.
+3. Open [phpMyAdmin](http://localhost/phpmyadmin/).
+4. Import these files in order:
+   1. `schema.sql`
+   2. `seed.sql`
+   3. `views_and_trigger.sql`
+   4. `procedures.sql`
+5. Check the database settings in `PharmacyDatabase.php`. The database name is `pharmacy_portal_db`. Use the host, port, username, and password for your XAMPP setup. I used port `3307` because `3306` was already in use. Keep your database password out of GitHub.
+6. In Chrome, open `http://localhost/` followed by your project folder name. For example, if you named the folder `PharmacyPortal2`, open `http://localhost/PharmacyPortal2/`.
 
-1. Extract the ZIP and rename the project folder to `PharmacyPortal2`.
-2. Move the folder to `C:\xampp\htdocs\PharmacyPortal2\`. The `index.php`, `PharmacyDatabase.php`, `PharmacyServer.php`, and `templates` folder must be directly inside it; avoid an extra nested folder.
-3. Open **XAMPP Control Panel** and start **Apache** and **MySQL**.
-4. In a browser, open `http://localhost/phpmyadmin/`.
-5. Create a database named **`pharmacy_portal_db`**. Create the required tables and database objects according to the project handout; this starter does **not** include a completed SQL script.
-6. Review the connection settings in `PharmacyDatabase.php` (see below).
-7. Open `http://localhost/PharmacyPortal2/` (or `http://localhost/PharmacyPortal2/index.php`). If Apache uses a nondefault port, include it in the URL, for example `http://localhost:8080/PharmacyPortal2/`.
+## How the database works
 
-**Do not open PHP files by double-clicking them or using `file://`.** They must be served by Apache.
+The database has five tables: `Users`, `Medications`, `Prescriptions`, `Inventory`, and `Sales`. Foreign keys connect the records. Each username is unique.
 
-## 3. Database configuration
+The inventory view shows medication details and available stock. The prescription summary view shows each patient’s prescriptions. A trigger blocks inventory updates that would set stock below zero.
 
-`PharmacyDatabase.php` reads these optional environment variables and uses the following defaults:
+`ProcessSale` checks stock before recording a sale. It saves the sale and subtracts the stock in one transaction. If the sale fails, the database rolls back the changes. Adding a prescription leaves the stock count as it is.
 
-| Variable | Default |
-| --- | --- |
-| `PHARMACY_DB_HOST` | `localhost` |
-| `PHARMACY_DB_PORT` | `3306` |
-| `PHARMACY_DB_NAME` | `pharmacy_portal_db` |
-| `PHARMACY_DB_USER` | `root` |
-| `PHARMACY_DB_PASSWORD` | empty string |
+`AddOrUpdateUser` adds a user when the ID is `NULL`. Give it an existing user ID to update that record.
 
-For a **local classroom installation only**, students may replace these defaults with their own XAMPP database settings. XAMPP commonly has an empty `root` password initially, but installations vary. **Never publish real credentials to GitHub.** A blank root password is not suitable for a public deployment. If using a different database port, use the port shown in XAMPP configuration. The starter uses `mysqli` and prepared statements.
+## What I tested
 
-## 4. Package contents
+I checked that the portal shows prescriptions, patient history, and inventory. I tested low-stock filtering, duplicate usernames, and an invalid medication ID.
 
-```text
-PharmacyPortal2/
-├── index.php                     Application entry point
-├── PharmacyDatabase.php          Database class; working examples and TODO methods
-├── PharmacyServer.php            Controller/router; working examples and TODO actions
-├── README.md
-└── templates/
-    ├── home.php                  Navigation
-    ├── addPrescription.php       Prescription form
-    ├── viewPrescription.php      Prescription listing
-    ├── addUser.php               Student scaffold
-    ├── viewInventory.php         Student scaffold
-    ├── patientHistory.php        Student scaffold
-    ├── lowStock.php              Student scaffold
-    └── processSale.php           Student scaffold
-```
+I also tested a sale of three units at $2.50 each. The database recorded a $7.50 sale, and stock went from 20 to 17. When I tried to sell 18 units, the procedure returned an insufficient-stock error.
 
-## 5. What works and what students must finish
+The PDF report includes the ER diagram, more test results, and screenshots.
 
-**Provided examples:** Database connection, `getAllPrescriptions()` with a JOIN, `findPatientByUsername()` using a prepared statement, homepage route, prescription listing route, and partial form validation for adding prescriptions.
+## If something goes wrong
 
-**Student TODOs in `PharmacyDatabase.php`:** `addPrescription()`, `addUser()`, `medicationInventory()`, `getPatientPrescriptionHistory()`, `getLowStockMedications()`, and `processSale()`.
-
-**Student TODOs in `PharmacyServer.php`:** `viewInventory()`, `addUser()`, `patientHistory()`, `lowStock()`, and `processSale()`. Complete the corresponding template scaffolds and any additional validation or error handling needed.
-
-**SQL work:** Create the required five tables (`Users`, `Medications`, `Prescriptions`, `Inventory`, `Sales`), keys, constraints, stored procedures, views, and trigger specified in the instructor's handout. Ensure sales processing updates inventory atomically and rejects insufficient stock. Follow the current handout if it differs from older project versions.
-
-**Expected at first launch:** The homepage may load after the database connection succeeds. Prescription listing requires the tables to exist. Incomplete features intentionally fail until implemented; this does not mean the starter is a finished application.
-
-## 6. Testing checklist
-
-- Apache and MySQL services are running; homepage opens via `localhost`.
-- The application connects to `pharmacy_portal_db`.
-- The prescriptions page displays sample rows using the JOIN.
-- New users and prescriptions are validated and saved.
-- Inventory and patient-history pages show accurate records.
-- Low-stock filtering works for a supplied threshold.
-- A valid sale updates inventory and records the sale.
-- An invalid sale (for example, insufficient inventory) does not partially update records.
-- All links, forms, and routes work; errors are handled without exposing credentials.
-
-## 7. Submission
-
-Follow the instructor's current final project handout for the deadline, grading, and presentation details. Submit a GitHub repository containing your completed PHP source, templates, SQL scripts, and a PDF report with screenshots and explanations. Include instructions for running your project in XAMPP. Do not commit real passwords or sensitive personal data. Be prepared to demonstrate the running application and explain your SQL and PHP implementation.
-
-## Troubleshooting
-
-- **404 Not Found:** Confirm the folder is directly under `htdocs` and the URL matches its name.
-- **Apache will not start:** Check whether another program is using port 80/443; use the port configured for Apache.
-- **Database connection failed:** Start MySQL in XAMPP; check database name, username, password, and port.
-- **Table/view not found:** Run your own SQL setup scripts before testing those pages.
-- **TODO error:** Implement the indicated student task; it is deliberately incomplete.
-- **Blank page or HTTP 500:** Check Apache/PHP error logs and PHP syntax. Do not expose detailed errors on a public deployment.
+- **Page not found:** Check that the folder is in `htdocs` and that its name matches the URL.
+- **Database connection error:** Check that MySQL is running and that the PHP settings match your database.
+- **Missing table or view:** Check that you imported all four SQL files in order.
+- **Blank page:** Check the Apache or PHP error log.
